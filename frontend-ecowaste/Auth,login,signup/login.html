@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EcoWaste Manager</title>
+    <link rel="stylesheet" href="auth-style.css">
+</head>
+<body class="auth-body">
+    <button class="back-button" onclick="window.location.href='index.html'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+    </button>
+
+    <div class="logo-section">
+        <div class="logo">
+            <img src="https://img.icons8.com/?size=100&id=seuCyneMNgp6&format=png&color=000000" class="new-logo-icon" alt="EcoWaste Logo">
+            EcoWaste Manager
+        </div>
+
+        <div class="tab-container">
+            <button class="tab active">Login</button>
+            <button class="tab" onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Login to your account to continue</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="auth-button">Login</button>
+        </form>
+
+    
+    </div>
+
+   <script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // prevent normal form submission
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (!email || !password) {
+        alert('Please fill in both email and password.');
+        return;
+    }
+
+    // Create form data to send via POST
+    const formData = new FormData();
+    formData.append('email', email);
+    formData.append('password', password);
+
+    // Send POST request to backend
+    fetch('../../view/login.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text()) // assuming PHP returns plain text
+    .then(data => {
+        // Backend should return success message or error
+        if (data.includes('success')) {
+            alert('Login successful!');
+            // Redirect to dashboard
+            window.location.href = 'dashboard.php';
+        } else {
+            alert(data); // display backend error message
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again.');
+    });
+});
+</script>
+
+</body>
+</html>

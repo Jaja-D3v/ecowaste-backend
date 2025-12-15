@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HTML Basics</title>
+    <meta name="description" content="Basic HTML5 page structure" />
+    <!-- Add stylesheet: <link rel="stylesheet" href="styles.css"> -->
+</head>
+<body>
+    <header>
+        <h1>Page Title</h1>
+        <nav>
+            <!-- <a href="#">Home</a> <a href="#">About</a> -->
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Introduction</h2>
+            <p>Start writing your content here.</p>
+        </section>
+
+        <article>
+            <h2>Article Title</h2>
+            <p>Article content...</p>
+        </article>
+
+        <aside>
+            <h3>Sidebar</h3>
+            <p>Related links or notes.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Your Name</p>
+    </footer>
+
+    <script>
+        // small helper: set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

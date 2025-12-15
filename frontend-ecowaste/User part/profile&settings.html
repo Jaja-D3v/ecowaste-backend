@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile & Settings - EcoWaste Manager</title>
+    <link rel="stylesheet" href="all.css">
+    <style>
+        /* Security section specific styles */
+        .security-section {
+            max-width: 500px;
+        }
+        
+        .security-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .security-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #00A651;
+        }
+        
+        .password-btn {
+            background-color: #00A651;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .password-btn:hover {
+            background-color: #008f45;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo" onclick="window.location.href='dashboard.html'">
+            <img class="logo-icon" src="https://img.icons8.com/?size=100&id=seuCyneMNgp6&format=png&color=000000" alt="EcoWaste Logo">
+            <div class="logo-text">
+                <div class="logo-title">EcoWaste</div>
+                <div class="logo-subtitle">Manager</div>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-item" onclick="window.location.href='dashboard.html'">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </div>
+            
+            <div class="nav-item" onclick="window.location.href='schedule-pickup.html'">
+                <span class="nav-icon">📅</span>
+                <span>Schedule Pickup</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='request-pickup.html'">
+                <span class="nav-icon">📋</span>
+                <span>Request Pickup</span>
+            </div>
+            
+            <div class="nav-item" onclick="window.location.href='recycling-centers.html'">
+                <span class="nav-icon">📍</span>
+                <span>Recycling Centers</span>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="nav-item" onclick="if(confirm('Log out?')) window.location.href='index.html'">
+                <span class="nav-icon">🚪</span>
+                <span>Log out</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="user-section" style="margin-left: auto;">
+                <button class="icon-btn">💬</button>
+                <button class="icon-btn">
+                    🔔
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-info" style="cursor: pointer;" onclick="window.location.href='profile&settings.html'">
+                    <div class="user-avatar">AU</div>
+                    <div class="user-details">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-email">admin@example.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h1 class="page-title">Profile & Settings</h1>
+                <p class="page-subtitle">Manage your account and preferences</p>
+            </div>
+
+            <div class="tabs">
+                <button class="profile-tab active" onclick="switchTab('profile')">Profile</button>
+                <button class="profile-tab" onclick="switchTab('privacy')">Security</button>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content" id="profileTab">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div>
+                            <h2 class="ps-section-title">Personal Information</h2>
+                            <p class="ps-section-subtitle">Update your personal details</p>
+                        </div>
+                        <button class="edit-btn" onclick="enableEdit()">Edit Profile</button>
+                    </div>
+
+                    <div class="profile-main">
+                        <div class="profile-avatar">AU</div>
+                        <div class="profile-info">
+                            <div class="profile-name">Admin User</div>
+                            <div class="profile-email">admin@example.com</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">📞</div>
+                            <div class="profile-detail-content">
+                                <div class="profile-detail-label">Phone Number</div>
+                                <input type="tel" class="profile-input" value="+1 (555) 123-4567" readonly>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">📍</div>
+                            <div class="profile-detail-content">
+                                <div class="profile-detail-label">Address</div>
+                                <input type="text" class="profile-input" value="123 Green Street, Eco City" readonly>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">📅</div>
+                            <div class="profile-detail-content">
+                                <div class="profile-detail-label">Member Since</div>
+                                <input type="text" class="profile-input" value="January 2024" readonly>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <div class="profile-detail-icon">👥</div>
+                            <div class="profile-detail-content">
+                                <div class="profile-detail-label">Account Type</div>
+                                <input type="text" class="profile-input" value="Administrator" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h2 class="ps-section-title">Account Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="ps-stat-label">Total Pickups</div>
+                            <div class="ps-stat-value">42</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="ps-stat-label">Recycled Waste</div>
+                            <div class="ps-stat-value">1,245 kg</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="ps-stat-label">Environmental Impact</div>
+                            <div class="ps-stat-value">245 kg CO₂</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Tab (Hidden by default) - UPDATED TO MATCH IMAGE -->
+            <div class="tab-content" id="privacyTab" style="display: none;">
+                <div class="profile-card">
+                    <div class="security-section">
+                        <h2 class="security-title">Change Password</h2>
+                        <p class="security-subtitle">Update your password to keep your account secure</p>
+                        
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" placeholder="Enter current password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" placeholder="Enter new password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" placeholder="Confirm new password">
+                        </div>
+                        
+                        <button class="password-btn" onclick="updatePassword()">Update Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.profile-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Enable edit mode for profile
+        function enableEdit() {
+            const inputs = document.querySelectorAll('.profile-input');
+            const editBtn = document.querySelector('.edit-btn');
+            
+            if (editBtn.textContent === 'Edit Profile') {
+                inputs.forEach(input => {
+                    input.removeAttribute('readonly');
+                    input.style.backgroundColor = '#f8f9fa';
+                    input.style.border = '1px solid #00A651';
+                });
+                editBtn.textContent = 'Save Changes';
+                editBtn.style.background = '#00A651';
+            } else {
+                inputs.forEach(input => {
+                    input.setAttribute('readonly', true);
+                    input.style.backgroundColor = 'transparent';
+                    input.style.border = 'none';
+                });
+                editBtn.textContent = 'Edit Profile';
+                editBtn.style.background = '#212529';
+                alert('Profile updated successfully!');
+            }
+        }
+
+        // Update password function
+        function updatePassword() {
+            const passwordInputs = document.querySelectorAll('#privacyTab input[type="password"]');
+            const currentPassword = passwordInputs[0]?.value;
+            const newPassword = passwordInputs[1]?.value;
+            const confirmPassword = passwordInputs[2]?.value;
+            
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all password fields');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                alert('New password must be at least 8 characters long');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match');
+                return;
+            }
+            
+            // In a real app, you would verify current password with server first
+            // For demo purposes, we'll just show success
+            alert('Password updated successfully!');
+            
+            // Clear password fields
+            passwordInputs.forEach(input => input.value = '');
+        }
+
+        function showUserMenu() {
+            const choice = confirm("Profile & Settings: OK\nLogout: Cancel");
+            if (choice) {
+                window.location.href = 'profile&settings.html';
+            } else {
+                logout();
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to log out?')) {
+                alert('Logging out...');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>
